@@ -1,4 +1,27 @@
-## [1.1.0]
+## [1.0.6] - 2026-12-02
+
+### Changed
+- Updated README for 9/9 platforms, backfilled v1.0.4 in CHANGELOG, and published updated software docs.
+
+## [1.0.5] - 2026-12-02
+
+### Changed
+- **Standalone CI Verification (`.github/workflows/ci.yml`)**:
+  - Set `test_command: "true"` for standalone module packaging builds (runtime integration assertions run in `axil-nd`).
+
+## [1.0.4] - 2026-12-02
+
+### Added
+- **Cross-Platform 9/9 Packaging (`Makefile`, `.github/workflows/ci.yml`)**:
+  - Added Windows MinGW64 link flags (`-lstele`, `-Wl,--export-all-symbols`) and enabled Arch Linux (`pacman`), Windows (`winget` + Scoop), Android (`android-lib`), and iOS (`ios-lib` + SwiftPM XCFramework) packaging alongside `deb`, `apk`, `rpm`, `brew`, and `openbsd`.
+
+## [1.0.3] - 2026-12-02
+
+### Changed
+- **Portable `libstele/mk` Build Modernization (`Makefile`, `Doxyfile`, `.github/workflows/ci.yml`)**: Migrated to `include ttypt/include.mk` via Make search paths, dropped legacy `../mk` fallback, adopted `CFLAGS-LIB`/`CFLAGS-BIN` in `objects-set.mk`, updated `Doxyfile` `@INCLUDE` to `../libstele/mk/Doxyfile`, and added explicit `libstele` packaging dependencies in CI (`2777896`, `25c8b04`, `6cf898b`, `7285717`, `f34bfe4`).
+- Refactored stllog logging comments, removed add-prefix paths, and cleaned dependencies.
+
+## [1.0.2]
 
 - **Two-Header Architecture (`<nd/level-types.h>`, `<nd/level.h>`)**:
   - Extracted public types header `<nd/level-types.h>` defining `nd_level_t` and `ND_LEVEL_DEFAULT`.
@@ -9,7 +32,7 @@
 ## [1.0.1]
 
 - **macOS: link with `-undefined dynamic_lookup`.** macOS `ld` rejects
-  undefined symbols in a shared library, but `WARN` needs `qsyslog` — an
+  undefined symbols in a shared library, but `WARN` needs `stllog` — an
   engine-provided function pointer resolved at `dlopen` time (Linux allows
   this by default). `-undefined dynamic_lookup` is the Darwin equivalent, set
   as `LDFLAGS-libnd-level-Darwin` so no other platform is affected.

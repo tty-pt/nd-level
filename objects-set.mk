@@ -1,1 +1,1 @@
-CFLAGS-libnd-level-o := -fPIC
+CFLAGS-libnd-level-o += ${CFLAGS-LIB}
